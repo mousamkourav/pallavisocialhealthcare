@@ -1,28 +1,44 @@
 {
   "name": "pallavisocialhealthcare",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "typecheck": "next typegen && tsc --noEmit"
+    "dev": "concurrently -n api,web -c blue,green \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "node --watch-path=server --watch-path=shared server/dev.js",
+    "dev:web": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "node server/dev.js",
+    "seed": "node server/seed.js",
+    "create-admin": "node server/create-admin.js"
   },
   "dependencies": {
-    "next": "16.4.2",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "server-only": "^0.0.1"
+    "@vercel/blob": "^2.9.0",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.6",
+    "multer": "^2.5.0",
+    "sanitize-html": "^2.19.0"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.4.2",
-    "tailwindcss": "^4",
-    "typescript": "^5"
+    "@tailwindcss/vite": "^4.3.5",
+    "@tiptap/extension-image": "^3.35.2",
+    "@tiptap/pm": "^3.35.2",
+    "@tiptap/react": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.5",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.4"
   }
 }

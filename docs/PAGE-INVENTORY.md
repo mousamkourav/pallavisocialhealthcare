@@ -12,7 +12,7 @@ The original Wix slugs were not visible in any screenshot (only the bare domain 
 | Events | `/events` | Events screenshot + event posters in archive | Implemented — Wix sample events replaced with real past events from the archive |
 | 404 | (any unknown URL) | — | Implemented, `noindex` |
 
-Not yet built (seen only as links): **Resources** menu target, **Blog** articles, programme detail pages, Privacy Policy, Terms & Conditions, Refund Policy, Accessibility Statement.
+All pages from the live Wix site are now built, plus individual event pages and editable custom pages (policies). Content is managed in the admin CMS (see README).
 
 ## Home `/`
 Sections in original order: announcement bar → header → hero (background video, “SOCIAL HEALTHCARE SOCIETY”) → 4 impact stats → colour-block mosaic (Who We Are / photo / Partner With Us / photo + Our Mission / How You Can Help / Our Vision / photo) → “Social Healthcare Society” video → Upcoming Programs (4 cards) → Blogs (3 cards) → “Want to Attend or Volunteer at an Event?” band → newsletter form → footer.

@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@font-face { font-family: "Poppins"; font-weight: 400; font-display: swap; src: url("./fonts/poppins-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 500; font-display: swap; src: url("./fonts/poppins-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 600; font-display: swap; src: url("./fonts/poppins-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 700; font-display: swap; src: url("./fonts/poppins-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 800; font-display: swap; src: url("./fonts/poppins-latin-800-normal.woff2") format("woff2"); }
+
+/*
+ * Brand tokens sampled from the original Wix site.
+ * brand-green / brand-blue are the exact colours (decorative fills); green-ink / blue-ink are slightly
+ * deeper versions used wherever text sits on the colour so it stays readable (WCAG AA).
+ */
+@theme {
+  --color-brand-green: #64bc46;
+  --color-green-ink: #3d8527;
+  --color-brand-blue: #008dd1;
+  --color-blue-ink: #0077b3;
+  --color-navy: #0b3e66;
+  --color-lavender: #f0eefe;
+  --color-ink: #111111;
+  --color-muted: #4b5563;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --container-site: 64rem;
+  --container-wide: 90rem;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+body { background: #fff; color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 3px solid var(--color-brand-blue); outline-offset: 2px; }
+
+/* Heading with the green full stop used on the About page ("WHAT WE DO.") */
+.dot-heading::after { content: "."; color: var(--color-brand-green); }
+
+/* Rich text from the CMS (blog posts, event write-ups, custom pages). */
+.rich { font-size: 0.95rem; line-height: 1.75; }
+.rich > * + * { margin-top: 1em; }
+.rich h2 { font-size: 1.5rem; font-weight: 700; line-height: 1.3; margin-top: 1.6em; }
+.rich h3 { font-size: 1.2rem; font-weight: 600; margin-top: 1.4em; }
+.rich h4 { font-weight: 600; margin-top: 1.2em; }
+.rich ul { list-style: disc; padding-left: 1.4em; }
+.rich ol { list-style: decimal; padding-left: 1.4em; }
+.rich li + li { margin-top: 0.35em; }
+.rich a { color: var(--color-blue-ink); text-decoration: underline; text-underline-offset: 2px; }
+.rich blockquote { border-left: 4px solid var(--color-brand-green); padding: 0.25em 0 0.25em 1em; font-style: italic; color: var(--color-muted); }
+.rich img { max-width: 100%; height: auto; margin-inline: auto; }
+.rich iframe { width: 100%; aspect-ratio: 16 / 9; height: auto; }
+.rich hr { border-color: rgb(0 0 0 / 0.12); }
+
+@keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+.skeleton { background: linear-gradient(90deg, #f1f1f4 25%, #e6e6ec 37%, #f1f1f4 63%); background-size: 800px 100%; animation: shimmer 1.4s linear infinite; }
