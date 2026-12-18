@@ -4,25 +4,87 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "functions": {
-    "api/index.js": { "maxDuration": 30, "includeFiles": "{shared,server}/**" }
+    "api/index.js": {
+      "maxDuration": 30,
+      "includeFiles": "{shared,server}/**"
+    }
   },
   "redirects": [
-    { "source": "/home", "destination": "/", "permanent": true },
-    { "source": "/about", "destination": "/about-us", "permanent": true },
-    { "source": "/contact", "destination": "/contact-us", "permanent": true },
-    { "source": "/events", "destination": "/latest-events", "permanent": true },
-    { "source": "/news", "destination": "/blogs", "permanent": true },
-    { "source": "/blog", "destination": "/blogs", "permanent": true },
-    { "source": "/event-details/:slug", "destination": "/latest-events/:slug", "permanent": true }
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/about-us",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact-us",
+      "permanent": true
+    },
+    {
+      "source": "/events",
+      "destination": "/latest-events",
+      "permanent": true
+    },
+    {
+      "source": "/news",
+      "destination": "/blogs",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/blogs",
+      "permanent": true
+    },
+    {
+      "source": "/event-details/:slug",
+      "destination": "/latest-events/:slug",
+      "permanent": true
+    }
   ],
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api" },
-    { "source": "/sitemap.xml", "destination": "/api" },
-    { "source": "/robots.txt", "destination": "/api" },
-    { "source": "/((?!assets/|images/|media/|favicon|icon|apple-icon).*)", "destination": "/index.html" }
+    {
+      "source": "/api/(.*)",
+      "destination": "/api"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/api"
+    },
+    {
+      "source": "/((?!assets/|images/|media/|favicon|icon|apple-icon).*)",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
-    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
-    { "source": "/images/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ],
+  "regions": [
+    "bom1"
   ]
 }
