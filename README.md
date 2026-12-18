@@ -1,42 +1,72 @@
-# Pallavi Social Health Care Society — website
+# Pallavi Social Health Care Society — website + CMS
 
-Next.js rebuild of https://pallavisocialhealthcare.in (originally on Wix).
-Pages: Home `/`, About `/about`, Events `/events`, Contact `/contact`.
+MERN rebuild of https://www.pallavisocialhealthcare.in (previously on Wix), with an admin CMS so every
+text, image, event, blog post and gallery photo can be updated without touching code.
 
-Docs: [`docs/KT.md`](docs/KT.md) · [`PAGE-INVENTORY`](docs/PAGE-INVENTORY.md) · [`ASSET-INVENTORY`](docs/ASSET-INVENTORY.md) · [`SEO-MIGRATION`](docs/SEO-MIGRATION.md) · [`QA-REPORT`](docs/QA-REPORT.md)
+- **M**ongoDB (Atlas) — all content
+- **E**xpress — API in `server/`, deployed as one Vercel serverless function (`api/index.js`)
+- **R**eact 19 + React Router + Tailwind CSS v4 (Vite) — public site and admin in `client/`
+- **N**ode 20+
+- Uploads: **Vercel Blob** (photos go straight from the browser to storage; big phone photos are resized first)
 
-## Requirements
-Node.js 20.9+ (tested on 22) and npm.
+## What the client can edit (at `/admin`)
+
+| Area | What |
+|---|---|
+| **Events** | Add/edit events (date, place, summary, key initiatives, write-up), bulk-upload photos with captions, pick a cover, and send the photos to the Gallery in one click. Events move from *Upcoming* to *Past* automatically. |
+| **Blog / News** | Posts with a word-processor editor (headings, lists, links, images), cover image, draft/publish, date, SEO fields. Old Wix URLs (`/post/<slug>`) are kept. |
+| **Gallery** | Bulk upload, albums (filter buttons on the site), captions, ordering. |
+| **Pages** | Every block of Home, About, Events, Gallery, News and Contact: headings, paragraphs, buttons, stats, program cards, photos, hero images/videos, SEO. Plus unlimited custom pages (policies, programme pages…). |
+| **Site settings** | Logo, top bar, menu + dropdowns, Donate button, contact details, WhatsApp button, social links, volunteer band, footer, default SEO. |
+| **Media library** | All uploads; reuse anywhere. |
+| **Inbox** | Contact-form enquiries and newsletter subscribers (CSV export). |
+| **Account** | Change password, add/remove admins. |
+
+The CMS forms are generated from `shared/content.js`; add a field there and it appears in the admin
+and in the API automatically.
 
 ## Local development
+
 ```bash
+cp .env.example .env.local      # set MONGODB_URI (local Mongo or Atlas), ADMIN_EMAIL, ADMIN_PASSWORD
 npm install
-npm run dev            # http://localhost:3000
+npm run dev                     # site: http://localhost:5173   admin: http://localhost:5173/admin
 ```
 
-## Checks
-```bash
-npm run lint
-npm run typecheck      # generates route types, then tsc --noEmit
-npm run build && npm start
+On first run the database is filled with the content migrated from the Wix site. Uploads go to
+`./uploads` locally when `BLOB_READ_WRITE_TOKEN` is not set.
+
+Other scripts: `npm run build` (frontend to `dist/`), `npm start` (serve API + built site on :5050),
+`npm run seed -- --force` (reset events/posts/gallery/custom pages to the starting content),
+`npm run create-admin -- email "password"` (create or reset an admin).
+
+## Deploying to Vercel
+
+1. **MongoDB Atlas** (free M0 cluster is enough): create a cluster → *Database Access*: add a user →
+   *Network Access*: allow `0.0.0.0/0` (Vercel has no fixed IPs) → *Connect → Drivers*: copy the URI and
+   add a database name, e.g. `…mongodb.net/pallavi?retryWrites=true&w=majority`.
+2. **Vercel → Add New → Project**, import this repo. Framework preset *Vite* is picked up from `vercel.json`.
+3. **Storage → Create → Blob**, connect it to the project (adds `BLOB_READ_WRITE_TOKEN`).
+4. **Settings → Environment Variables** (Production + Preview):
+   `MONGODB_URI`, `JWT_SECRET` (random 48+ chars), `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `SITE_URL`
+   (`https://www.pallavisocialhealthcare.in`). Optional: `FORM_WEBHOOK_URL`.
+5. Deploy, open `https://<project>.vercel.app/admin`, log in with `ADMIN_EMAIL` / `ADMIN_PASSWORD`
+   (the account is created on that first login), then change the password under *Account*.
+6. **Domain**: Vercel → *Domains* → add `www.pallavisocialhealthcare.in` and `pallavisocialhealthcare.in`.
+   At the domain registrar (or in Wix → Domains if the domain is registered with Wix), point DNS to the
+   records Vercel shows. Keep any MX/TXT records used for email. Then submit `/sitemap.xml` in Google
+   Search Console.
+
+`robots.txt` allows indexing only on the production deployment; previews are `Disallow: /`.
+
+## Project layout
+
 ```
-
-## Environment variables
-Copy `.env.example` to `.env.local` (never commit it).
-
-| Variable | Purpose |
-|---|---|
-| `FORM_WEBHOOK_URL` | Receives contact/newsletter submissions as JSON. Optional; without it forms show an email/phone fallback. |
-| `SITE_INDEXING` | `true` at build time on non-Vercel production hosts so `robots.txt` allows crawling. |
-
-## Deploying (Vercel recommended)
-1. Import the GitHub repo in Vercel (framework auto-detected; build `npm run build`).
-2. Add `FORM_WEBHOOK_URL` under Project → Settings → Environment Variables (Production).
-3. Deploy and check the preview URL. Preview deployments are automatically `Disallow: /` in robots.txt.
-
-Other Node hosts: `SITE_INDEXING=true npm run build && npm start` (port via `PORT`).
-
-## Connecting the domain safely
-1. In Vercel → Domains, add `pallavisocialhealthcare.in` and `www.pallavisocialhealthcare.in` (redirect `www` → apex).
-2. At the registrar (where Wix DNS was set), replace Wix’s A/CNAME records with the values Vercel shows. Keep any MX/TXT records for email.
-3. After DNS propagates, verify HTTPS, `/robots.txt`, `/sitemap.xml`, then submit the sitemap in Google Search Console and check the old Wix URLs (see `docs/SEO-MIGRATION.md`).
+api/index.js          Vercel function entry (exports the Express app)
+server/               Express app, Mongo models, routes, seeding, auth
+shared/content.js     CMS schema + starting content for settings and the fixed pages
+client/               Vite root: index.html, public/ (images, videos), src/
+  src/pages/          public pages        src/admin/   the CMS (separate bundle)
+docs/                 migration notes (pages, assets, SEO)
+vercel.json           rewrites (/api → function, SPA fallback), redirects from old URLs, caching
+```
